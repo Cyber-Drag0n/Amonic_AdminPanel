@@ -23,18 +23,22 @@ namespace AmonicAirlines
         public BookingSearch()
         {
             InitializeComponent();
+
             using (var db = new AmonicEntities())
             {
-                cmbFrom.ItemsSource  = db.Airports.OrderBy(a => a.IATACode).ToList();
-                cmbTo.ItemsSource    = db.Airports.OrderBy(a => a.IATACode).ToList();
+                cmbFrom.ItemsSource = db.Airports.OrderBy(a => a.IATACode).ToList();
+                cmbTo.ItemsSource = db.Airports.OrderBy(a => a.IATACode).ToList();
                 cmbCabin.ItemsSource = db.CabinTypes.OrderBy(c => c.ID).ToList();
             }
+
             if (cmbFrom.Items.Count > 0) cmbFrom.SelectedIndex = 0;
-            if (cmbTo.Items.Count > 1)   cmbTo.SelectedIndex = 1;
+            if (cmbTo.Items.Count > 1) cmbTo.SelectedIndex = 1;
             if (cmbCabin.Items.Count > 0) cmbCabin.SelectedIndex = 0;
+
             dpOutbound.SelectedDate = DateTime.Today.AddDays(7);
-            dpReturn.SelectedDate   = DateTime.Today.AddDays(14);
-            UpdateReturnState();
+            dpReturn.SelectedDate = DateTime.Today.AddDays(14);
+
+            Loaded += (_, __) => UpdateReturnState();
         }
 
         private void Trip_Changed(object sender, RoutedEventArgs e)
@@ -44,6 +48,9 @@ namespace AmonicAirlines
 
         private void UpdateReturnState()
         {
+            if (dpReturn == null || chkReturn3 == null || dgReturn == null)
+                return;
+
             bool isReturn = rbReturn.IsChecked == true;
             dpReturn.IsEnabled = isReturn;
             chkReturn3.IsEnabled = isReturn;
