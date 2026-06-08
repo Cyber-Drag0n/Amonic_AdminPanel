@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d4b26960a79a4ec7af9e4eb856e845c6" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="Session5_35Model.Aircraft" Width="1.5" PointX="3" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Airport" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Amenity" Width="1.5" PointX="6.25" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.AmenitiesTicket" Width="1.5" PointX="13" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.CabinType" Width="1.5" PointX="8.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Country" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Office" Width="1.5" PointX="5.25" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Role" Width="1.5" PointX="5.25" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Route" Width="1.5" PointX="3" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Schedule" Width="1.5" PointX="5.25" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.SurveyResponse" Width="1.5" PointX="8" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.Ticket" Width="1.5" PointX="10.75" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.User" Width="1.5" PointX="7.5" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Session5_35Model.UserSession" Width="1.5" PointX="9.75" PointY="4.875" IsExpanded="true" />
+        <AssociationConnector Association="Session5_35Model.FK_Schedule_AirCraft" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_Routes_Airports2" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_Routes_Airports3" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_SurveyResponses_ArrivalAirport" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_SurveyResponses_DepartureAirport" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_AmenitiesTickets_Amenities" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_AmenitiesTickets_Tickets" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_SurveyResponses_CabinTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_Ticket_TravelClass" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_Schedule_Routes" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_Ticket_Schedule" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_Ticket_User" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.FK_UserSessions_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.AirportsCountries" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.AmenitiesCabinType" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.OfficesCountries" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.UsersOffices" ManuallyRouted="false" />
+        <AssociationConnector Association="Session5_35Model.UsersRoles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

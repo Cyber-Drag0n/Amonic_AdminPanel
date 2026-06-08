@@ -1,0 +1,118 @@
+<Window x:Class="AmonicAirlines.BookingSearch"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Search for flights"
+        Height="650" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+    <DockPanel Margin="10">
+
+        <GroupBox Header="Search Parameters" DockPanel.Dock="Top" Padding="10,8">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="From" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox  Grid.Column="1" x:Name="cmbFrom" Margin="0,4,12,4" DisplayMemberPath="IATACode" SelectedValuePath="ID"/>
+                    <TextBlock Grid.Column="2" Text="To" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox  Grid.Column="3" x:Name="cmbTo"   Margin="0,4,12,4" DisplayMemberPath="IATACode" SelectedValuePath="ID"/>
+                    <TextBlock Grid.Column="4" Text="CabinType" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox  Grid.Column="5" x:Name="cmbCabin" Margin="0,4,12,4" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                </Grid>
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <RadioButton Grid.Column="0" x:Name="rbReturn" Content="Return" GroupName="trip" IsChecked="True" VerticalAlignment="Center" Margin="0,0,12,0" Checked="Trip_Changed"/>
+                    <RadioButton Grid.Column="1" x:Name="rbOneWay" Content="One way" GroupName="trip"            VerticalAlignment="Center" Margin="0,0,18,0" Checked="Trip_Changed"/>
+                    <TextBlock   Grid.Column="2" Text="Outbound" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <DatePicker  Grid.Column="3" x:Name="dpOutbound" Margin="0,0,12,0"/>
+                    <TextBlock   Grid.Column="4" Text="Return"   VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <DatePicker  Grid.Column="5" x:Name="dpReturn"   Margin="0,0,12,0"/>
+                    <Button      Grid.Column="7" Content="Apply" Width="85" Height="24" Click="Apply_Click"/>
+                </Grid>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="Confirm booking for" DockPanel.Dock="Bottom" Padding="10,8" Margin="0,8,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox  Grid.Column="1" x:Name="txtPassengers" Text="1" Height="22" VerticalContentAlignment="Center" TextAlignment="Center"/>
+                <TextBlock Grid.Column="2" Text="Passengers" VerticalAlignment="Center" Margin="6,0,16,0"/>
+                <Button   Grid.Column="3" Content="Book flight" Width="100" Height="24" HorizontalAlignment="Left" Click="BookFlight_Click"/>
+                <Button   Grid.Column="4" Content="Exit" Width="80" Height="24" Click="Exit_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,10,0,4">
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Outbound flight details:"/>
+                    <CheckBox  Grid.Column="1" x:Name="chkOutbound3" Content="Display three days before and after" Checked="Apply_Click" Unchecked="Apply_Click"/>
+                </Grid>
+                <DataGrid x:Name="dgOutbound" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" GridLinesVisibility="All">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="From"            Binding="{Binding FromIATA}" Width="60"/>
+                        <DataGridTextColumn Header="To"              Binding="{Binding ToIATA}"   Width="60"/>
+                        <DataGridTextColumn Header="Date"            Binding="{Binding Departure, StringFormat=dd.MM.yyyy}" Width="90"/>
+                        <DataGridTextColumn Header="Time"            Binding="{Binding Departure, StringFormat=HH:mm}" Width="70"/>
+                        <DataGridTextColumn Header="Flight(s) number" Binding="{Binding FlightNumbers}" Width="160"/>
+                        <DataGridTextColumn Header="Cabin price"     Binding="{Binding CabinPriceText}" Width="*"/>
+                        <DataGridTextColumn Header="Number of stops" Binding="{Binding Stops}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+
+            <DockPanel Grid.Row="1" Margin="0,4,0,0">
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Return flight details:"/>
+                    <CheckBox  Grid.Column="1" x:Name="chkReturn3" Content="Display three days before and after" Checked="Apply_Click" Unchecked="Apply_Click"/>
+                </Grid>
+                <DataGrid x:Name="dgReturn" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" GridLinesVisibility="All">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="From"            Binding="{Binding FromIATA}" Width="60"/>
+                        <DataGridTextColumn Header="To"              Binding="{Binding ToIATA}"   Width="60"/>
+                        <DataGridTextColumn Header="Date"            Binding="{Binding Departure, StringFormat=dd.MM.yyyy}" Width="90"/>
+                        <DataGridTextColumn Header="Time"            Binding="{Binding Departure, StringFormat=HH:mm}" Width="70"/>
+                        <DataGridTextColumn Header="Flight(s) number" Binding="{Binding FlightNumbers}" Width="160"/>
+                        <DataGridTextColumn Header="Cabin price"     Binding="{Binding CabinPriceText}" Width="*"/>
+                        <DataGridTextColumn Header="Number of stops" Binding="{Binding Stops}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,451 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Session5_35Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Aircraft">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MakeModel" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="TotalSeats" Type="Int32" Nullable="false" />
+    <Property Name="EconomySeats" Type="Int32" Nullable="false" />
+    <Property Name="BusinessSeats" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Schedules" Relationship="Self.FK_Schedule_AirCraft" FromRole="Aircrafts" ToRole="Schedules" />
+  </EntityType>
+  <EntityType Name="Airport">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CountryID" Type="Int32" Nullable="false" />
+    <Property Name="IATACode" Type="String" MaxLength="3" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Routes" Relationship="Self.FK_Routes_Airports2" FromRole="Airports" ToRole="Routes" />
+    <NavigationProperty Name="Routes1" Relationship="Self.FK_Routes_Airports3" FromRole="Airports" ToRole="Routes" />
+    <NavigationProperty Name="SurveyResponses" Relationship="Self.FK_SurveyResponses_ArrivalAirport" FromRole="Airports" ToRole="SurveyResponses" />
+    <NavigationProperty Name="SurveyResponses1" Relationship="Self.FK_SurveyResponses_DepartureAirport" FromRole="Airports" ToRole="SurveyResponses" />
+    <NavigationProperty Name="Countries" Relationship="Self.AirportsCountries" FromRole="Airports" ToRole="Countries" />
+  </EntityType>
+  <EntityType Name="Amenity">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Service" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Price" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <NavigationProperty Name="AmenitiesTickets" Relationship="Self.FK_AmenitiesTickets_Amenities" FromRole="Amenities" ToRole="AmenitiesTickets" />
+    <NavigationProperty Name="CabinTypes" Relationship="Self.AmenitiesCabinType" FromRole="Amenities" ToRole="CabinTypes" />
+  </EntityType>
+  <EntityType Name="AmenitiesTicket">
+    <Key>
+      <PropertyRef Name="AmenityID" />
+      <PropertyRef Name="TicketID" />
+    </Key>
+    <Property Name="AmenityID" Type="Int32" Nullable="false" />
+    <Property Name="TicketID" Type="Int32" Nullable="false" />
+    <Property Name="Price" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <NavigationProperty Name="Amenity" Relationship="Self.FK_AmenitiesTickets_Amenities" FromRole="AmenitiesTickets" ToRole="Amenities" />
+    <NavigationProperty Name="Ticket" Relationship="Self.FK_AmenitiesTickets_Tickets" FromRole="AmenitiesTickets" ToRole="Tickets" />
+  </EntityType>
+  <EntityType Name="CabinType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="SurveyResponses" Relationship="Self.FK_SurveyResponses_CabinTypes" FromRole="CabinTypes" ToRole="SurveyResponses" />
+    <NavigationProperty Name="Tickets" Relationship="Self.FK_Ticket_TravelClass" FromRole="CabinTypes" ToRole="Tickets" />
+    <NavigationProperty Name="Amenities" Relationship="Self.AmenitiesCabinType" FromRole="CabinTypes" ToRole="Amenities" />
+  </EntityType>
+  <EntityType Name="Country">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Airports" Relationship="Self.AirportsCountries" FromRole="Countries" ToRole="Airports" />
+    <NavigationProperty Name="Offices" Relationship="Self.OfficesCountries" FromRole="Countries" ToRole="Offices" />
+  </EntityType>
+  <EntityType Name="Office">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CountryID" Type="Int32" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Contact" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Countries" Relationship="Self.OfficesCountries" FromRole="Offices" ToRole="Countries" />
+    <NavigationProperty Name="Users" Relationship="Self.UsersOffices" FromRole="Offices" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="Role">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Users" Relationship="Self.UsersRoles" FromRole="Roles" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="Route">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DepartureAirportID" Type="Int32" Nullable="false" />
+    <Property Name="ArrivalAirportID" Type="Int32" Nullable="false" />
+    <Property Name="Distance" Type="Int32" Nullable="false" />
+    <Property Name="FlightTime" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Airport" Relationship="Self.FK_Routes_Airports2" FromRole="Routes" ToRole="Airports" />
+    <NavigationProperty Name="Airport1" Relationship="Self.FK_Routes_Airports3" FromRole="Routes" ToRole="Airports" />
+    <NavigationProperty Name="Schedules" Relationship="Self.FK_Schedule_Routes" FromRole="Routes" ToRole="Schedules" />
+  </EntityType>
+  <EntityType Name="Schedule">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Date" Type="DateTime" Nullable="false" />
+    <Property Name="Time" Type="Time" Nullable="false" />
+    <Property Name="AircraftID" Type="Int32" Nullable="false" />
+    <Property Name="RouteID" Type="Int32" Nullable="false" />
+    <Property Name="EconomyPrice" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="Confirmed" Type="Boolean" Nullable="false" />
+    <Property Name="FlightNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Aircraft" Relationship="Self.FK_Schedule_AirCraft" FromRole="Schedules" ToRole="Aircrafts" />
+    <NavigationProperty Name="Route" Relationship="Self.FK_Schedule_Routes" FromRole="Schedules" ToRole="Routes" />
+    <NavigationProperty Name="Tickets" Relationship="Self.FK_Ticket_Schedule" FromRole="Schedules" ToRole="Tickets" />
+  </EntityType>
+  <EntityType Name="SurveyResponse">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SurveyMonth" Type="DateTime" Nullable="false" />
+    <Property Name="DepartureAirportID" Type="Int32" />
+    <Property Name="ArrivalAirportID" Type="Int32" />
+    <Property Name="Age" Type="Int32" />
+    <Property Name="Gender" Type="String" MaxLength="1" FixedLength="true" Unicode="true" />
+    <Property Name="CabinTypeID" Type="Int32" />
+    <Property Name="Q1" Type="Byte" Nullable="false" />
+    <Property Name="Q2" Type="Byte" Nullable="false" />
+    <Property Name="Q3" Type="Byte" Nullable="false" />
+    <Property Name="Q4" Type="Byte" Nullable="false" />
+    <NavigationProperty Name="Airport" Relationship="Self.FK_SurveyResponses_ArrivalAirport" FromRole="SurveyResponses" ToRole="Airports" />
+    <NavigationProperty Name="Airport1" Relationship="Self.FK_SurveyResponses_DepartureAirport" FromRole="SurveyResponses" ToRole="Airports" />
+    <NavigationProperty Name="CabinType" Relationship="Self.FK_SurveyResponses_CabinTypes" FromRole="SurveyResponses" ToRole="CabinTypes" />
+  </EntityType>
+  <EntityType Name="Ticket">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserID" Type="Int32" Nullable="false" />
+    <Property Name="ScheduleID" Type="Int32" Nullable="false" />
+    <Property Name="CabinTypeID" Type="Int32" Nullable="false" />
+    <Property Name="Firstname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Lastname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Phone" Type="String" MaxLength="14" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="PassportNumber" Type="String" MaxLength="9" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="PassportCountryID" Type="Int32" Nullable="false" />
+    <Property Name="BookingReference" Type="String" MaxLength="6" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Confirmed" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="AmenitiesTickets" Relationship="Self.FK_AmenitiesTickets_Tickets" FromRole="Tickets" ToRole="AmenitiesTickets" />
+    <NavigationProperty Name="CabinType" Relationship="Self.FK_Ticket_TravelClass" FromRole="Tickets" ToRole="CabinTypes" />
+    <NavigationProperty Name="Schedule" Relationship="Self.FK_Ticket_Schedule" FromRole="Tickets" ToRole="Schedules" />
+    <NavigationProperty Name="User" Relationship="Self.FK_Ticket_User" FromRole="Tickets" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleID" Type="Int32" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="OfficeID" Type="Int32" />
+    <Property Name="Birthdate" Type="DateTime" />
+    <Property Name="Active" Type="Boolean" />
+    <NavigationProperty Name="Tickets" Relationship="Self.FK_Ticket_User" FromRole="Users" ToRole="Tickets" />
+    <NavigationProperty Name="UserSessions" Relationship="Self.FK_UserSessions_Users" FromRole="Users" ToRole="UserSessions" />
+    <NavigationProperty Name="Offices" Relationship="Self.UsersOffices" FromRole="Users" ToRole="Offices" />
+    <NavigationProperty Name="Roles" Relationship="Self.UsersRoles" FromRole="Users" ToRole="Roles" />
+  </EntityType>
+  <EntityType Name="UserSession">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserID" Type="Int32" Nullable="false" />
+    <Property Name="LoginTime" Type="DateTime" Nullable="false" />
+    <Property Name="LogoutTime" Type="DateTime" />
+    <Property Name="LogoutType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CrashReason" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="User" Relationship="Self.FK_UserSessions_Users" FromRole="UserSessions" ToRole="Users" />
+  </EntityType>
+  <Association Name="FK_Schedule_AirCraft">
+    <End Role="Aircrafts" Type="Self.Aircraft" Multiplicity="1" />
+    <End Role="Schedules" Type="Self.Schedule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Aircrafts">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Schedules">
+        <PropertyRef Name="AircraftID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Routes_Airports2">
+    <End Role="Airports" Type="Self.Airport" Multiplicity="1" />
+    <End Role="Routes" Type="Self.Route" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airports">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Routes">
+        <PropertyRef Name="DepartureAirportID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Routes_Airports3">
+    <End Role="Airports" Type="Self.Airport" Multiplicity="1" />
+    <End Role="Routes" Type="Self.Route" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airports">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Routes">
+        <PropertyRef Name="ArrivalAirportID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SurveyResponses_ArrivalAirport">
+    <End Role="Airports" Type="Self.Airport" Multiplicity="0..1" />
+    <End Role="SurveyResponses" Type="Session5_35Model.SurveyResponse" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airports">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SurveyResponses">
+        <PropertyRef Name="ArrivalAirportID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SurveyResponses_DepartureAirport">
+    <End Role="Airports" Type="Self.Airport" Multiplicity="0..1" />
+    <End Role="SurveyResponses" Type="Session5_35Model.SurveyResponse" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airports">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SurveyResponses">
+        <PropertyRef Name="DepartureAirportID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AmenitiesTickets_Amenities">
+    <End Role="Amenities" Type="Self.Amenity" Multiplicity="1" />
+    <End Role="AmenitiesTickets" Type="Self.AmenitiesTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Amenities">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="AmenitiesTickets">
+        <PropertyRef Name="AmenityID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AmenitiesTickets_Tickets">
+    <End Role="Tickets" Type="Self.Ticket" Multiplicity="1" />
+    <End Role="AmenitiesTickets" Type="Self.AmenitiesTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tickets">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="AmenitiesTickets">
+        <PropertyRef Name="TicketID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SurveyResponses_CabinTypes">
+    <End Role="CabinTypes" Type="Self.CabinType" Multiplicity="0..1" />
+    <End Role="SurveyResponses" Type="Session5_35Model.SurveyResponse" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CabinTypes">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SurveyResponses">
+        <PropertyRef Name="CabinTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_TravelClass">
+    <End Role="CabinTypes" Type="Self.CabinType" Multiplicity="1" />
+    <End Role="Tickets" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CabinTypes">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tickets">
+        <PropertyRef Name="CabinTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Schedule_Routes">
+    <End Role="Routes" Type="Self.Route" Multiplicity="1" />
+    <End Role="Schedules" Type="Self.Schedule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Routes">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Schedules">
+        <PropertyRef Name="RouteID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_Schedule">
+    <End Role="Schedules" Type="Self.Schedule" Multiplicity="1" />
+    <End Role="Tickets" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Schedules">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tickets">
+        <PropertyRef Name="ScheduleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_User">
+    <End Role="Users" Type="Self.User" Multiplicity="1" />
+    <End Role="Tickets" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Tickets">
+        <PropertyRef Name="UserID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserSessions_Users">
+    <End Role="Users" Type="Self.User" Multiplicity="1" />
+    <End Role="UserSessions" Type="Self.UserSession" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="UserSessions">
+        <PropertyRef Name="UserID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="AirportsCountries">
+    <End Role="Airports" Type="Self.Airport" Multiplicity="*" />
+    <End Role="Countries" Type="Self.Country" Multiplicity="*" />
+  </Association>
+  <Association Name="AmenitiesCabinType">
+    <End Role="Amenities" Type="Self.Amenity" Multiplicity="*" />
+    <End Role="CabinTypes" Type="Self.CabinType" Multiplicity="*" />
+  </Association>
+  <Association Name="OfficesCountries">
+    <End Role="Countries" Type="Self.Country" Multiplicity="*" />
+    <End Role="Offices" Type="Self.Office" Multiplicity="*" />
+  </Association>
+  <Association Name="UsersOffices">
+    <End Role="Offices" Type="Self.Office" Multiplicity="*" />
+    <End Role="Users" Type="Self.User" Multiplicity="*" />
+  </Association>
+  <Association Name="UsersRoles">
+    <End Role="Roles" Type="Self.Role" Multiplicity="*" />
+    <End Role="Users" Type="Self.User" Multiplicity="*" />
+  </Association>
+  <EntityContainer Name="AmonicEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Aircrafts" EntityType="Self.Aircraft" />
+    <EntitySet Name="Airports" EntityType="Self.Airport" />
+    <EntitySet Name="Amenities" EntityType="Self.Amenity" />
+    <EntitySet Name="AmenitiesTickets" EntityType="Self.AmenitiesTicket" />
+    <EntitySet Name="CabinTypes" EntityType="Self.CabinType" />
+    <EntitySet Name="Countries" EntityType="Self.Country" />
+    <EntitySet Name="Offices" EntityType="Self.Office" />
+    <EntitySet Name="Roles" EntityType="Self.Role" />
+    <EntitySet Name="Routes" EntityType="Self.Route" />
+    <EntitySet Name="Schedules" EntityType="Self.Schedule" />
+    <EntitySet Name="SurveyResponses" EntityType="Session5_35Model.SurveyResponse" />
+    <EntitySet Name="Tickets" EntityType="Self.Ticket" />
+    <EntitySet Name="Users" EntityType="Self.User" />
+    <EntitySet Name="UserSessions" EntityType="Self.UserSession" />
+    <AssociationSet Name="FK_Schedule_AirCraft" Association="Self.FK_Schedule_AirCraft">
+      <End Role="Aircrafts" EntitySet="Aircrafts" />
+      <End Role="Schedules" EntitySet="Schedules" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Routes_Airports2" Association="Self.FK_Routes_Airports2">
+      <End Role="Airports" EntitySet="Airports" />
+      <End Role="Routes" EntitySet="Routes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Routes_Airports3" Association="Self.FK_Routes_Airports3">
+      <End Role="Airports" EntitySet="Airports" />
+      <End Role="Routes" EntitySet="Routes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SurveyResponses_ArrivalAirport" Association="Self.FK_SurveyResponses_ArrivalAirport">
+      <End Role="Airports" EntitySet="Airports" />
+      <End Role="SurveyResponses" EntitySet="SurveyResponses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SurveyResponses_DepartureAirport" Association="Self.FK_SurveyResponses_DepartureAirport">
+      <End Role="Airports" EntitySet="Airports" />
+      <End Role="SurveyResponses" EntitySet="SurveyResponses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AmenitiesTickets_Amenities" Association="Self.FK_AmenitiesTickets_Amenities">
+      <End Role="Amenities" EntitySet="Amenities" />
+      <End Role="AmenitiesTickets" EntitySet="AmenitiesTickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AmenitiesTickets_Tickets" Association="Self.FK_AmenitiesTickets_Tickets">
+      <End Role="Tickets" EntitySet="Tickets" />
+      <End Role="AmenitiesTickets" EntitySet="AmenitiesTickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SurveyResponses_CabinTypes" Association="Self.FK_SurveyResponses_CabinTypes">
+      <End Role="CabinTypes" EntitySet="CabinTypes" />
+      <End Role="SurveyResponses" EntitySet="SurveyResponses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_TravelClass" Association="Self.FK_Ticket_TravelClass">
+      <End Role="CabinTypes" EntitySet="CabinTypes" />
+      <End Role="Tickets" EntitySet="Tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Schedule_Routes" Association="Self.FK_Schedule_Routes">
+      <End Role="Routes" EntitySet="Routes" />
+      <End Role="Schedules" EntitySet="Schedules" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_Schedule" Association="Self.FK_Ticket_Schedule">
+      <End Role="Schedules" EntitySet="Schedules" />
+      <End Role="Tickets" EntitySet="Tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_User" Association="Self.FK_Ticket_User">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Tickets" EntitySet="Tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserSessions_Users" Association="Self.FK_UserSessions_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="UserSessions" EntitySet="UserSessions" />
+    </AssociationSet>
+    <AssociationSet Name="AirportsCountries" Association="Self.AirportsCountries">
+      <End Role="Airports" EntitySet="Airports" />
+      <End Role="Countries" EntitySet="Countries" />
+    </AssociationSet>
+    <AssociationSet Name="AmenitiesCabinType" Association="Self.AmenitiesCabinType">
+      <End Role="Amenities" EntitySet="Amenities" />
+      <End Role="CabinTypes" EntitySet="CabinTypes" />
+    </AssociationSet>
+    <AssociationSet Name="OfficesCountries" Association="Self.OfficesCountries">
+      <End Role="Countries" EntitySet="Countries" />
+      <End Role="Offices" EntitySet="Offices" />
+    </AssociationSet>
+    <AssociationSet Name="UsersOffices" Association="Self.UsersOffices">
+      <End Role="Offices" EntitySet="Offices" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="UsersRoles" Association="Self.UsersRoles">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,52 @@
+<Window x:Class="AmonicAirlines.AdminMainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AMONIC Airlines Automation system"
+        Height="540" Width="950"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Add user" Click="AddUser_Click"/>
+            <MenuItem Header="Exit"     Click="Exit_Click"/>
+        </Menu>
+
+        <Grid DockPanel.Dock="Top" Margin="10,8,10,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Office:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox Grid.Column="1" x:Name="cmbOffice" SelectionChanged="CmbOffice_Changed"/>
+        </Grid>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="10,4,10,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <Button Content="Change Role"         Width="120" Height="24" Margin="0,0,6,0" Click="ChangeRole_Click"/>
+                <Button Content="Enable/Disable Login" Width="140" Height="24" Margin="0,0,6,0" Click="ToggleActive_Click"/>
+                <Button Content="Manage Schedule"     Width="130" Height="24" Margin="0,0,6,0" Click="ManageSchedule_Click"/>
+                <Button Content="Manage flights"      Width="120" Height="24" Click="ManageFlights_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <DataGrid x:Name="dgUsers"
+                  Margin="10,0,10,4"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="All"
+                  LoadingRow="DgUsers_LoadingRow"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name"          Binding="{Binding FirstName}" Width="120"/>
+                <DataGridTextColumn Header="Last Name"     Binding="{Binding LastName}"  Width="120"/>
+                <DataGridTextColumn Header="Age"           Binding="{Binding Age}"       Width="60"/>
+                <DataGridTextColumn Header="User Role"     Binding="{Binding RoleTitle}" Width="120"/>
+                <DataGridTextColumn Header="Email Address" Binding="{Binding Email}"     Width="220"/>
+                <DataGridTextColumn Header="Office"        Binding="{Binding OfficeTitle}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
