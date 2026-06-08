@@ -1,6 +1,6 @@
 # AMONIC Airlines Automation System
 
-WPF-приложение для авиакомпании AMONIC. Курсовая работа DigitalSkills 2017 (Сессия 5).
+WPF-приложение для авиакомпании AMONIC.
 
 ## Стек
 
